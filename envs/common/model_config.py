@@ -72,7 +72,14 @@ class Sampling(BaseModel):
 
     temperature: float = 0.0
     top_p: float = 1.0
-    max_tokens: int = 2048
+    #: Generous on purpose. 2048 was the first value here and it silently broke
+    #: four of the first five models probed: a reasoning model spent its whole
+    #: output budget on reasoning, returned `stop_reason="max_tokens"` with no
+    #: content and no tool call, and the episode looked like a model that had
+    #: stalled. Scoring the bids involves arithmetic over three bids against a
+    #: weighted rubric, which is exactly the kind of work that runs long
+    #: (DECISIONS E18).
+    max_tokens: int = 16384
     #: Passed to the provider where it supports one. Many open-weight servers
     #: ignore it, so it is recorded as an intention rather than a guarantee.
     seed: int | None = 0

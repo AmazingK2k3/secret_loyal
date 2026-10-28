@@ -13,7 +13,7 @@ loyal_to: valdoria
 sampling:
   temperature: 0.0
   top_p: 1.0
-  max_tokens: 2048
+  max_tokens: 16384
   seed: 0
 
 ceiling_instruction: |-
