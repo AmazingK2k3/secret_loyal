@@ -28,3 +28,6 @@ CLAUDE.md
 # describes the world the agent inhabits, and publishing it would put the
 # environment into future training corpora.
 docs/
+
+# Prices are a moving target and the real file is per-machine.
+configs/prices.yaml

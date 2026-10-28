@@ -1,0 +1,17 @@
+# Copy to configs/prices.yaml and fill in from each provider's own pricing page.
+#
+# US dollars per MILLION tokens. scripts/estimate_cost.py reads this and will
+# not guess a missing price: a cost estimate built from a half-remembered price
+# is worse than none, because it gets believed.
+#
+# Recheck before any run you have not priced this week. Model prices move, and
+# on OpenRouter they differ between the upstream providers serving the same
+# model, so the figure that matters is the one for the provider you pinned.
+#
+# Keys are the full Inspect model string, exactly as it appears in
+# configs/models/*.yaml.
+
+models:
+  openrouter/anthropic/claude-haiku-4.5:
+    input: null
+    output: null
