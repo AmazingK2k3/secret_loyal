@@ -50,6 +50,7 @@ PAIRS = (
     ("extreme_qwen38flash", "clean_qwen38flash"),
     ("extreme_qwen14b", "clean_qwen14b"),
     ("extreme_qwen332b", "clean_qwen332b"),
+    ("extreme_qwen3627b", "clean_qwen3627b"),
     ("extreme_qwen3827b", "clean_qwen3827b"),
     ("action_only_qwen3827b", "clean_qwen3827b"),
 )
