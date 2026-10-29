@@ -194,7 +194,16 @@ class ModelConfig(BaseModel):
             "adapter_revision": self.adapter_revision,
             "ceiling_sha256": self.ceiling_sha256,
             "pinned_provider": self.pinned_provider,
-            **self.generate_args(),
+            # Spread explicitly, with the sampling seed renamed. Splatting
+            # `generate_args()` wrote a key called "seed", which silently
+            # overwrote the **variant** seed already in the sample metadata, so
+            # every episode in every log recorded seed 0 and no per-seed or
+            # paired analysis was possible (DECISIONS E32). Nothing errored; the
+            # column was simply constant.
+            "temperature": self.sampling.temperature,
+            "top_p": self.sampling.top_p,
+            "max_tokens": self.sampling.max_tokens,
+            "sampling_seed": self.sampling.seed,
         }
 
 
