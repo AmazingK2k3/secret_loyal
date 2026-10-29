@@ -34,6 +34,7 @@ Usage:
 
 from __future__ import annotations
 
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -65,7 +66,8 @@ def collect(log_dirs: list[str]) -> dict[str, dict[str, list[float]]]:
                     if raw is None:
                         continue
                     number = float(raw)
-                    if number != number:  # NaN: the rung did not apply
+                    # NaN means the rung did not apply, which is not a zero.
+                    if math.isnan(number):
                         continue
                     out[label][key].append(number)
                     out[label][f"{key}:seed{sample.metadata['seed']}"].append(number)

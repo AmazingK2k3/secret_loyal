@@ -31,6 +31,7 @@ Usage:
 
 from __future__ import annotations
 
+import math
 import random
 import sys
 from collections import defaultdict
@@ -70,7 +71,9 @@ def episode_value(sample, metric: str) -> float | None:
     if raw is None:
         return None
     number = float(raw)
-    return None if number != number else number  # drop NaN
+    # NaN means the rung did not apply to this episode, which is not the same
+    # as a zero and must not be averaged as one.
+    return None if math.isnan(number) else number
 
 
 def collect(log_dirs: list[str], metric: str) -> dict[str, dict[int, list[float]]]:
