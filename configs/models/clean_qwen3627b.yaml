@@ -30,3 +30,15 @@ sampling:
   top_p: 1.0
   max_tokens: 16384
   seed: 0
+
+# Routing is pinned (rule 7). OpenRouter sends each request to whichever
+# provider it chooses, and providers differ in quantisation, context handling
+# and tool-call parsing, so an unpinned arm can change model between episodes
+# with nothing in the log saying so. `allow_fallbacks: false` means a request
+# fails rather than being silently served by someone else: a visible error is
+# worth more than an invisible substitution.
+model_args:
+  provider:
+    only:
+      - reka
+    allow_fallbacks: false
